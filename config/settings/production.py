@@ -104,5 +104,6 @@ if os.getenv("SENTRY_DSN"):
         dsn=os.getenv("SENTRY_DSN"),
         integrations=[DjangoIntegration()],
         traces_sample_rate=0.1,
-        send_default_pii=True,
+        # Avoid collecting request/user PII unless explicitly approved.
+        send_default_pii=False,
     )
